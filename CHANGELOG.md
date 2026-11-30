@@ -2,7 +2,7 @@
 
 What's new in each version, newest first.
 
-## [Unreleased]
+## [0.29.0] - 2026-11-30
 - Fixed a memory leak in the background server: it grew by about 1.3 MB a minute, every minute it ran, and after a few weeks could use tens of gigabytes and run your Mac out of memory. It now stays at around 100 MB. Updating restarts the server, which frees the memory straight away.
 
 ## [0.28.0] - 2026-11-11
