@@ -62,7 +62,11 @@ def window_outlook(samples: list[dict], cur: float, reset_iso: str, win_s: int,
         return None
     args = json.dumps({"samples": samples, "cur": cur, "reset": reset_iso, "win": win_s,
                        "model": model, "workDays": work_days})
-    with _lock:                                  # one context, used from executor threads
+    import objc  # lazy, like JavaScriptCore above
+    # Executor threads have no autorelease pool that ever drains, so without
+    # one here every call's ObjC proxies for [args] — and the ~700 KB JSON
+    # string they hold — lived forever: ~1.3 MB a minute, 35 GB in 19 days.
+    with objc.autorelease_pool(), _lock:         # one context, used from executor threads
         ctx = _context()
         ctx.setException_(None)
         out = ctx.objectForKeyedSubscript_("__outlook").callWithArguments_([args])
